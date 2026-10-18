@@ -18,6 +18,30 @@
   <link rel="stylesheet" href="site.css?v=4">
   <script src="site.js?v=2" defer></script>
   <script src="registrace.js?v=1" defer></script>
+  <style>
+    /* --- Ohlédnutí za 14. ročníkem ------------------------------------- */
+    .rocnik-2026 { margin-top: 48px; }
+    .rocnik-2026 > h2 { margin-bottom: .6em; }
+    .r26-foto { margin: 0 0 26px; }
+    .r26-foto a { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: var(--stin-velky); }
+    .r26-foto img { display: block; width: 100%; height: auto; transition: transform .4s ease; }
+    .r26-foto a:hover img { transform: scale(1.02); }
+    .r26-foto figcaption { margin-top: 10px; text-align: center; color: var(--inkoust-2); font-size: .95rem; font-style: italic; }
+    .r26-text p { margin: 0 0 .9em; line-height: 1.65; }
+    .r26-text .r26-perex { font-size: 1.12rem; }
+    .r26-osm {
+      display: inline-block; font-family: var(--pismo-nadpis); font-weight: 700;
+      background: var(--faborek); color: var(--les-tmava); padding: 0 .35em; border-radius: 4px;
+    }
+    .r26-vysledky h3 { margin: 0 0 .5em; color: var(--les-tmava); }
+    .r26-vysledky .tab { width: 100%; }
+    .r26-vysledky .tab td:first-child { width: 2.5em; text-align: right; color: var(--inkoust-2); font-variant-numeric: tabular-nums; }
+    .r26-vysledky .tab td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .r26-vysledky .kat { display: block; font-size: .82rem; color: var(--inkoust-2); }
+    .r26-vysledky .vitez { color: var(--les); font-weight: 600; }
+    .r26-vysledky .tl { margin-top: 16px; }
+    @media (max-width: 760px) { .r26-vysledky .tab td { padding: 8px 10px; } }
+  </style>
 </head>
 <body>
   <header class="listka">
@@ -47,8 +71,8 @@
         <span>🏃 trať <b>3,9 km</b>, hromadný start <b>10:00</b></span>
       </div>
       <div class="tlacitka">
-        <a class="tl tl-plny" href="startovka.html#registrace" data-registrace>Registrace</a>
-        <a class="tl tl-obrys" href="propozice.html">Propozice</a>
+        <a class="tl tl-plny" href="vysledky.html">Výsledky 2026</a>
+        <a class="tl tl-obrys" href="rekordy.html">Rekordy</a>
       </div>
     </div>
   </div>
@@ -56,9 +80,10 @@
 
   <main class="obal">
     <section class="oznameni">
-      <h2>Letos po domácku</h2>
-      <p>Závod proběhne bez pořadatelského zázemí: <b>hromadný start v 10:00</b>, čas si každý měří sám
-         a po doběhu ho v cíli zapíše na papír. Registrace je zdarma. Podrobnosti v <a href="propozice.html">propozicích</a>.</p>
+      <h2>14. ročník je za námi</h2>
+      <p>Boudu jsme si letos oběhli po domácku a komorně – v cíli se zapsalo <b>8 běžkyň a běžců</b>.
+         Kompletní pořadí najdete ve <a href="vysledky.html">výsledcích</a>, letošní časy už jsou zapsané i v <a href="rekordy.html">rekordech</a>.
+         Fotku a pár řádků o závodě najdete <a href="#rocnik-2026">níže</a>.</p>
     </section>
     <div class="rychle-odkazy">
       <a class="rychly" href="plakat.jpg" target="_blank"><img src="poster.png" alt="" loading="lazy">Plakát</a>
@@ -66,6 +91,45 @@
       <a class="rychly" href="startovka.html"><img src="startovka.png" alt="" loading="lazy">Startovní listina</a>
       <a class="rychly" href="vysledky.html"><img src="vysledky.png" alt="" loading="lazy">Výsledky</a>
     </div>
+
+    <section class="rocnik-2026" id="rocnik-2026">
+      <h2 class="s-faborkem">Osm statečných</h2>
+      <figure class="r26-foto">
+        <a href="zavod2026.jpg" target="_blank"><img src="zavod2026.jpg" width="1400" height="1050" loading="lazy"
+           alt="Osm účastníků 14. ročníku O Přeborníka Boudy na podzimní lesní cestě"></a>
+        <figcaption>Komorně, ale od srdce – účastníci 14. ročníku, neděle 18. 10. 2026.</figcaption>
+      </figure>
+
+      <div class="mrizka-2">
+        <div class="r26-text">
+          <p class="r26-perex">Čtrnáctý ročník přeboru o krále Boudy se běžel tak, jak se kdysi začínalo: bez pořadatelů,
+             bez cílové časomíry, jen s hromadným startem v 10:00, stopkami na ruce, tužkou a kusem papíru.
+             Na start se postavila komorní <span class="r26-osm">osmička</span> běžkyň a běžců – a společně dokázali,
+             že Bouda žije dál, i když ji letos nikdo nepořádal.</p>
+          <p>Nejrychleji zdolal 3,9&nbsp;km podzimním lesem <b>Michal Roštejnský</b> za <b>15:23</b>.
+             Mezi ženami rozhodla jediná vteřina: <b>Adéla Koloušková</b> (22:47) těsně před juniorkou
+             <b>Nelou Roštejnskou</b> (22:48). A <b>Václav Kolář</b> prodloužil svou sérii – 14 ročníků, 14 účastí.</p>
+          <p>Díky všem, kdo dorazili, i všem, kdo drželi palce na dálku. Za rok zase na Boudě!</p>
+        </div>
+
+        <div class="karta r26-vysledky">
+          <h3>Výsledky 2026 · 3,9 km</h3>
+          <table class="tab">
+            <tbody>
+              <tr><td>1.</td><td><span class="vitez">Michal Roštejnský</span><span class="kat">muži 40+ · 1. místo</span></td><td>15:23</td></tr>
+              <tr><td>2.</td><td><span class="vitez">Jan Skrbek</span><span class="kat">muži · 1. místo</span></td><td>16:24</td></tr>
+              <tr><td>3.</td><td>Tomáš Daněk<span class="kat">muži 40+ · 2. místo</span></td><td>17:06</td></tr>
+              <tr><td>4.</td><td>Václav Kolář<span class="kat">muži · 2. místo</span></td><td>17:14</td></tr>
+              <tr><td>5.</td><td>Stanislav Šourek<span class="kat">muži · 3. místo</span></td><td>21:02</td></tr>
+              <tr><td>6.</td><td><span class="vitez">Adéla Koloušková</span><span class="kat">ženy · 1. místo</span></td><td>22:47</td></tr>
+              <tr><td>7.</td><td><span class="vitez">Nela Roštejnská</span><span class="kat">juniorky · 1. místo</span></td><td>22:48</td></tr>
+              <tr><td>8.</td><td>Sofia Linhartová<span class="kat">ženy · 2. místo</span></td><td>22:59</td></tr>
+            </tbody>
+          </table>
+          <a class="tl tl-zeleny" href="vysledky.html">Kompletní výsledky</a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="paticka">
     <div class="paticka-vnitrek">

@@ -354,7 +354,7 @@
       if (!sel) return;
       if (Array.from(sel.options).some((o) => o.value === val)) sel.value = val;
     };
-    setIfExists(rokSel, '2025');
+    setIfExists(rokSel, allYears[0] || ''); // výchozí = nejnovější ročník v datech
     rebuildFilterOptions();
     setIfExists(tratSel, '3,9 km');
     rebuildFilterOptions(); // kategorie podle právě nastavené tratě
