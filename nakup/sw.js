@@ -1,10 +1,17 @@
 /* Appka se vždycky otevírá z telefonu, takže naskočí hned a i bez signálu. Na pozadí se přitom
-   podívá po nové verzi a ta se ukáže při příštím otevření. */
-const VERZE = 'nakup-1';
+   podívá po nové verzi; jakmile je stažená, stránka se s ní sama načte znovu.
+   Označení verze doplní sestav.py podle obsahu souborů. */
+const VERZE = 'nakup-68d60d4e00';
 const SOUBORY = ['./', 'manifest.webmanifest', 'ikona-192.png', 'ikona-512.png', 'ikona-maska.png', 'qr.js'];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(VERZE).then(c => c.addAll(SOUBORY)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('nakup-') && x !== VERZE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('install', e => e.waitUntil(caches.open(VERZE).then(c => c.addAll(SOUBORY.map(x => new Request(x, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const stare = (await caches.keys()).filter(x => x.startsWith('nakup-') && x !== VERZE);
+  await Promise.all(stare.map(x => caches.delete(x)));
+  await self.clients.claim();
+  // stránka z úplně první verze se sama načíst neumí, udělá se to za ni
+  if (stare.includes('nakup-1')) for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate('./').catch(() => {});
+})()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return; // databáze jde vždycky přímo
@@ -14,7 +21,7 @@ self.addEventListener('fetch', e => {
     return r;
   });
   e.waitUntil(sit.catch(() => {}));
-  e.respondWith(caches.match(klic).then(z => z || sit));
+  e.respondWith(caches.open(VERZE).then(c => c.match(klic)).then(z => z || sit));
 });
 
 /* Co se napsalo bez signálu, odešle se, jakmile je síť, i když je appka zavřená */
