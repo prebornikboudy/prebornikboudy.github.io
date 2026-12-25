@@ -1,10 +1,21 @@
-/* Appka se vždycky otevírá z telefonu, takže naskočí hned a i bez signálu. Na pozadí se přitom
-   podívá po nové verzi; jakmile je stažená, stránka se s ní sama načte znovu.
-   Označení verze doplní sestav.py podle obsahu souborů. */
-const VERZE = 'nakup-68d60d4e00';
-const SOUBORY = ['./', 'manifest.webmanifest', 'ikona-192.png', 'ikona-512.png', 'ikona-maska.png', 'qr.js'];
+/* Appka se vždycky otevírá z telefonu, takže naskočí hned a i bez signálu. Po nové verzi se dívá stránka sama,
+   až když je otevřená. Označení verze doplní sestav.py podle obsahu souborů. */
+const VERZE = 'nakup-eebd27ac7a';
+const SOUBORY = ['manifest.webmanifest', 'ikona-192.png', 'ikona-512.png', 'ikona-maska.png', 'qr.js'];
 
-self.addEventListener('install', e => e.waitUntil(caches.open(VERZE).then(c => c.addAll(SOUBORY.map(x => new Request(x, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
+self.addEventListener('install', e => {
+  // Stránku si prohlížeč vezme z mezipaměti rovnou a service worker kvůli ní vůbec nebudí (Chrome 123 a novější).
+  // Kde to neumí, vydá ji obsluha fetch níž.
+  try { e.addRoutes?.({ condition: { requestMode: 'navigate', urlPattern: { pathname: new URL('./', location).pathname } }, source: { cacheName: VERZE } })?.catch(() => {}); } catch { /* jde to i bez zkratky */ }
+  e.waitUntil((async () => {
+    const r = await fetch('./', { cache: 'no-cache' }), stranka = await r.text();
+    if (!r.ok || !stranka.includes(VERZE)) throw new Error('Server zatím vydává jinou verzi stránky'); // zkusí se to samo příště
+    const c = await caches.open(VERZE);
+    await c.addAll(SOUBORY.map(x => new Request(x, { cache: 'no-cache' })));
+    await c.put('./', new Response(stranka, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const stare = (await caches.keys()).filter(x => x.startsWith('nakup-') && x !== VERZE);
   await Promise.all(stare.map(x => caches.delete(x)));
@@ -15,13 +26,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return; // databáze jde vždycky přímo
-  const klic = e.request.mode === 'navigate' ? './' : e.request;
-  const sit = fetch(e.request.mode === 'navigate' ? './' : e.request, { cache: 'no-cache' }).then(async r => {
-    if (r.ok) await (await caches.open(VERZE)).put(klic, r.clone());
-    return r;
-  });
-  e.waitUntil(sit.catch(() => {}));
-  e.respondWith(caches.open(VERZE).then(c => c.match(klic)).then(z => z || sit));
+  e.respondWith(caches.open(VERZE).then(c => c.match(e.request.mode === 'navigate' ? './' : e.request)).then(z => z || fetch(e.request)));
 });
 
 /* Co se napsalo bez signálu, odešle se, jakmile je síť, i když je appka zavřená */
